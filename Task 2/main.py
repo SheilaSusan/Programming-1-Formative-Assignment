@@ -12,18 +12,18 @@ def menu():
         choice = input("Choose an option (0-4): ")
 
         if choice == '1':
-            print("Add income selected- coming soon")
+            print("Add income selected - coming soon")
         elif choice == '2':
-            print("Add expense selected- coming soon")
+            print("Add expense selected - coming soon")
         elif choice == '3':
-            print("List transactions selected- coming soon")
+            print("List transactions selected - coming soon")
         elif choice == '4':
-            print("Show summary selected- coming soon")
+            print("Show summary selected - coming soon")
         elif choice == '0':
-            print("Exiting the program.")
+            print("Thank you for using Personal Budget Tracker.")
             break
         else:
             print("Invalid choice. Please select a valid option.")
-            
+
 welcome_message()
 menu()
