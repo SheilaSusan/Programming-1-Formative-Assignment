@@ -1,12 +1,13 @@
-def welcome_message():
-    print("Welcome to your personal budget tracker.\nWhat would you like to do today?")
-
 def show_menu():
     print("1. Add income")
     print("2. Add expense")
     print("3. List transactions")
     print("4. Show summary")    
     print("0. Exit")
+
+    choice = input("Choose an option (0-4): ")
+
+    return choice
 
 def add_income():
     print("Add income selected - coming soon")
@@ -21,10 +22,10 @@ def show_summary():
     print("Show summary selected - coming soon")
 
 def main():
-    while True:
-        show_menu()
+    print("Welcome to your personal budget tracker.\nWhat would you like to do today?")
 
-        choice = input("Choose an option (0-4): ")
+    while True:
+        choice = show_menu()
 
         if choice == '1':
             add_income()
@@ -40,5 +41,5 @@ def main():
         else:
             print("Invalid choice. Please select a valid option.")
 
-welcome_message()
-main()
+if __name__ == "__main__":
+    main()
