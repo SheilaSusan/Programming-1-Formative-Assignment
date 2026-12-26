@@ -1,11 +1,8 @@
 import json
 
-
-transactions = [
-    {"date": "12th January 2026", "amount": 500.0, "category": "Entertainment", "description": "Jumanji tickets", "type": "Expense"},
-    {"date": "25th September 2026", "amount": 1500.0, "category": "Food", "description": "Grocery shopping", "type": "Expense"},
-    {"date": "1st April 2026", "amount": 10000.0, "category": "Stipend", "description": "Student monthly stipend", "type": "Income"}
-] 
+# Load transactions from JSON file
+with open("transactions.json", "r") as f:
+    transactions = json.load(f)
 
 def show_menu():
     #displays the menu and prompts user for choice input
@@ -19,9 +16,32 @@ def show_menu():
 
     return choice
 
-def add_income():
+def add_income(transactions):
     #Adds income
-    print("Add income selected - coming soon")
+    print("Welcome to add income. Please fill in the details below:")
+    date = input("Enter the date (e.g., 1st January 2026): ").strip()
+    amount = float(input("Enter the amount: "))
+    if amount <= 0:
+        print("Amount must be a positive number.")
+        return
+    category = input("Enter the category: ").strip()
+    description = input("Enter the description: ").strip()
+
+    transaction = {
+        "date": date,
+        "amount": amount,
+        "category": category,
+        "description": description,
+        "type": "Income"
+    }
+    transactions.append(transaction)
+
+    # Save updated transactions to JSON file
+    with open("transactions.json", "w") as f:
+        json.dump(transactions, f, indent=4)
+
+    print("Income added successfully.")
+
 
 def add_expense():
     #Adds expenses
@@ -48,7 +68,7 @@ def main():
         choice = show_menu()
 
         if choice == '1':
-            add_income()
+            add_income(transactions)
         elif choice == '2':
             add_expense()
         elif choice == '3':

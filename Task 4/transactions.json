@@ -1,0 +1,30 @@
+[
+    {
+        "date": "12th January 2026",
+        "amount": 500.0,
+        "category": "Entertainment",
+        "description": "Jumanji tickets",
+        "type": "Expense"
+    },
+    {
+        "date": "25th September 2026",
+        "amount": 1500.0,
+        "category": "Food",
+        "description": "Grocery shopping",
+        "type": "Expense"
+    },
+    {
+        "date": "1st April 2026",
+        "amount": 10000.0,
+        "category": "Stipend",
+        "description": "Student monthly stipend",
+        "type": "Income"
+    },
+    {
+        "date": "23rd February 2026",
+        "amount": 2000.0,
+        "category": "Salary",
+        "description": "Eaters restaurant weekend shift",
+        "type": "Income"
+    }
+]
