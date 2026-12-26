@@ -1,4 +1,5 @@
 def show_menu():
+    #displays the menu and prompts user for choice input
     print("1. Add income")
     print("2. Add expense")
     print("3. List transactions")
@@ -10,21 +11,27 @@ def show_menu():
     return choice
 
 def add_income():
+    #Adds income
     print("Add income selected - coming soon")
 
 def add_expense():
+    #Adds expenses
     print("Add expense selected - coming soon")
 
 def list_transactions():
+    #Lists transactions
     print("List transactions selected - coming soon")
 
 def show_summary():
+    #Shows summary
     print("Show summary selected - coming soon")
 
 def main():
+    #Displays the welcome message
     print("Welcome to your personal budget tracker.\nWhat would you like to do today?")
 
     while True:
+        #Loops over show_menu() until user chooses to exit
         choice = show_menu()
 
         if choice == '1':
