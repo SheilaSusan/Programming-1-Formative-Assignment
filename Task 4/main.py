@@ -24,7 +24,7 @@ def add_income(transactions):
     if amount <= 0:
         print("Amount must be a positive number.")
         return
-    category = input("Enter the category: ").strip()
+    category = input("Enter the category(e.g., Salary, Stipend): ").strip()
     description = input("Enter the description: ").strip()
 
     transaction = {
@@ -43,9 +43,31 @@ def add_income(transactions):
     print("Income added successfully.")
 
 
-def add_expense():
+def add_expense(transactions):
     #Adds expenses
-    print("Add expense selected - coming soon")
+    print("Welcome to add expense. Please fill in the details below:")
+    date = input("Enter the date (e.g., 1st January 2026): ").strip()
+    amount = float(input("Enter the amount: "))
+    if amount <= 0:
+        print("Amount must be a positive number.")
+        return
+    category = input("Enter the category(e.g., Entertainment, Food): ").strip()
+    description = input("Enter the description: ").strip()
+
+    transaction = {
+        "date": date,
+        "amount": amount,
+        "category": category,
+        "description": description,
+        "type": "Expense"
+    }
+    transactions.append(transaction)
+
+    # Save updated transactions to JSON file
+    with open("transactions.json", "w") as f:
+        json.dump(transactions, f, indent=4)
+
+    print("Expense added successfully.")
 
 def list_transactions(transactions):
     #Lists transactions
@@ -70,7 +92,7 @@ def main():
         if choice == '1':
             add_income(transactions)
         elif choice == '2':
-            add_expense()
+            add_expense(transactions)
         elif choice == '3':
             list_transactions(transactions)
         elif choice == '4':

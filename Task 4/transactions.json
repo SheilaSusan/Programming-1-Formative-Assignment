@@ -26,5 +26,26 @@
         "category": "Salary",
         "description": "Eaters restaurant weekend shift",
         "type": "Income"
+    },
+    {
+        "date": "20th July 2025",
+        "amount": 1700.0,
+        "category": "Academic purposes",
+        "description": "Scrimba online class",
+        "type": "Expense"
+    },
+    {
+        "date": "3rd November 2026",
+        "amount": 15000.0,
+        "category": "Allowance",
+        "description": "Received allowance from dad",
+        "type": "Income"
+    },
+    {
+        "date": "15th November 2026",
+        "amount": 1000.0,
+        "category": "Other",
+        "description": "Hair appointment",
+        "type": "Expense"
     }
 ]
