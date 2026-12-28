@@ -20,7 +20,10 @@ def add_income(transactions):
     #Adds income
     print("Welcome to add income. Please fill in the details below:")
     date = input("Enter the date (e.g., 1st January 2026): ").strip()
-    amount = float(input("Enter the amount: "))
+    try:
+        amount = float(input("Enter the amount: "))
+    except ValueError:
+        print("Please enter a valid number")
     if amount <= 0:
         print("Amount must be a positive number.")
         return
@@ -45,9 +48,13 @@ def add_income(transactions):
 
 def add_expense(transactions):
     #Adds expenses
-    print("Welcome to add expense. Please fill in the details below:")
+    print("Welcome to expense. Please fill in the details below:")
     date = input("Enter the date (e.g., 1st January 2026): ").strip()
-    amount = float(input("Enter the amount: "))
+    try:
+        amount = float(input("Enter the amount: "))
+    except ValueError:
+        print("Please enter a valid number")
+        return
     if amount <= 0:
         print("Amount must be a positive number.")
         return
@@ -75,11 +82,24 @@ def list_transactions(transactions):
         print("No transactions found.")
         return
 
-    print(json.dumps(transactions, indent=4))
+    for transaction in transactions:
+        print(f"Date: {transaction['date']}")
+        print(f"Amount: {transaction['amount']}")
+        print(f"Category: {transaction['category']}")
+        print(f"Description: {transaction['description']}")
+        print(f"Type: {transaction['type']}")
+        print("---------------------------------")
 
-def show_summary():
-    #Shows summary
-    print("Show summary selected - coming soon")
+def show_summary(transactions):
+    #Shows summary of all transactions
+    print("This is your summary of your transactions")
+    total_income = sum(t["amount"] for t in transactions if t["type"] == "Income")
+    total_expense = sum(t["amount"] for t in transactions if t["type"] == "Expense")
+    balance = total_income - total_expense
+
+    print(f"Total Income: ${total_income:.2f}")
+    print(f"Total Expense: ${total_expense:.2f}")
+    print(f"Balance: ${balance:.2f}")
 
 def main():
     #Displays the welcome message
@@ -96,7 +116,7 @@ def main():
         elif choice == '3':
             list_transactions(transactions)
         elif choice == '4':
-            show_summary()
+            show_summary(transactions)
         elif choice == '0':
             print("Thank you for using Personal Budget Tracker.")
             break

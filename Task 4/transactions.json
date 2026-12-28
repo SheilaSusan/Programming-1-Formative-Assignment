@@ -47,5 +47,12 @@
         "category": "Other",
         "description": "Hair appointment",
         "type": "Expense"
+    },
+    {
+        "date": "27 December 2026",
+        "amount": 5000.0,
+        "category": "Other",
+        "description": "Christmas gift",
+        "type": "Income"
     }
 ]
