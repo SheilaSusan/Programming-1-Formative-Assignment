@@ -92,7 +92,7 @@ def list_transactions(transactions):
 
 def show_summary(transactions):
     #Shows summary of all transactions
-    print("This is your summary of your transactions")
+    print("This is your summary of all your transactions")
     total_income = sum(t["amount"] for t in transactions if t["type"] == "Income")
     total_expense = sum(t["amount"] for t in transactions if t["type"] == "Expense")
     balance = total_income - total_expense
