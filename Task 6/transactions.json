@@ -1,0 +1,9 @@
+[
+    {
+        "date": "2026-10-13",
+        "amount": 12000.0,
+        "category": "Salary",
+        "description": "Eaters restaurant monthly salary",
+        "type": "Income"
+    }
+]
