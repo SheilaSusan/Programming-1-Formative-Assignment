@@ -13,6 +13,8 @@ def add_transaction(tracker, transaction_type):
         print("Invalid transaction type.")
         return
 
+    balance = tracker.get_balance()
+        
     transaction_class, example = types[transaction_type]
 
     #Validates the date input
@@ -37,6 +39,9 @@ def add_transaction(tracker, transaction_type):
             amount = float(input("Enter the amount: "))
             if amount <= 0:
                 print("Amount must be a positive number.")
+                continue
+            if transaction_type == "Expense" and amount > balance:
+                print(f"Not enough money found. Please enter an amount less than or equal to ${balance:.2f}.")
                 continue
             break
         except ValueError:

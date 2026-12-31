@@ -5,5 +5,19 @@
         "category": "Salary",
         "description": "Eaters restaurant monthly salary",
         "type": "Income"
+    },
+    {
+        "date": "2026-12-31",
+        "amount": 500.0,
+        "category": "Entertainment",
+        "description": "Cinema tickets",
+        "type": "Expense"
+    },
+    {
+        "date": "2026-12-31",
+        "amount": 1500.0,
+        "category": "Food",
+        "description": "Weekly shopping",
+        "type": "Expense"
     }
 ]

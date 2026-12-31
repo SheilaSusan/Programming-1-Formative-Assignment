@@ -50,7 +50,7 @@ class BudgetTracker:
             print(f"Type: {transaction.type}")
             print("---------------------------------")
 
-    def show_summary(self):
+    def totals(self):
         total_income = 0
         total_expense = 0
 
@@ -60,9 +60,19 @@ class BudgetTracker:
             elif transaction.type == "Expense":
                 total_expense += transaction.amount
 
+        return total_income, total_expense
+    
+    def get_balance(self):
+        total_income, total_expense = self.totals()
+        return total_income - total_expense
+    
+    def show_summary(self):
+        total_income, total_expense = self.totals()
         balance = total_income - total_expense
 
         print(f"Total Income: ${total_income:.2f}")
         print(f"Total Expense: ${total_expense:.2f}")
         print(f"Balance: ${balance:.2f}")
+
+        
 
