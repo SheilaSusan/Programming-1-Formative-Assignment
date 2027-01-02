@@ -5,14 +5,17 @@ from income import Income
 
 class BudgetTracker:
     def __init__(self):
+        #Initializes the BudgetTracker class and loads transactions from the JSON file
         self.filename="transactions.json"
         self.transactions = self.load_transactions()
 
-    def add_transaction(self, transaction):        
-        self.transactions.append(transaction)
+    def add_transaction(self, new_transaction):   
+        #Adds a new transaction to the list and saves it to the file     
+        self.transactions.append(new_transaction)
         self.save_transaction()
 
     def save_transaction(self):
+        #Saves the transactions to a JSON file
         with open("transactions.json", "w") as f:
             json.dump([vars(txn) for txn in self.transactions], f, indent=4)
 
@@ -25,14 +28,17 @@ class BudgetTracker:
         with open("transactions.json", "r") as f:
             data = json.load(f)
 
+        #Converts the list of dictionaries to a list of Income and Expense objects
         transactions = []
+        #Iterates through the list of dictionaries
         for item in data:
+            #Checks the type of transaction and creates the appropriate object
             if item["type"] == "Income":
-                new_transaction = Income(item["date"], item["amount"], item["category"], item["description"])
+                existing_transaction = Income(item["date"], item["amount"], item["category"], item["description"])
             else:
-                new_transaction = Expense(item["date"], item["amount"], item["category"], item["description"])
+                existing_transaction = Expense(item["date"], item["amount"], item["category"], item["description"])
 
-            transactions.append(new_transaction)
+            transactions.append(existing_transaction)
 
         return transactions
 

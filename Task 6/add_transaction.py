@@ -50,11 +50,11 @@ def add_transaction(tracker, transaction_type):
     category = input(f"Enter the category(e.g., {example}): ").strip()
     description = input("Enter the description: ").strip()
         
-    transaction = transaction_class(date, amount, category, description)
+    new_transaction = transaction_class(date, amount, category, description)
     
 
-    tracker.add_transaction(transaction)
-    print(f"{transaction.type} added successfully.")
+    tracker.add_transaction(new_transaction)
+    print(f"{new_transaction.type} added successfully.")
 
 
 def add_income(tracker):

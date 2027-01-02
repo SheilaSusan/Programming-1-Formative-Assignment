@@ -19,5 +19,19 @@
         "category": "Food",
         "description": "Weekly shopping",
         "type": "Expense"
+    },
+    {
+        "date": "2027-01-02",
+        "amount": 700.0,
+        "category": "Gift",
+        "description": "Christmas gift",
+        "type": "Income"
+    },
+    {
+        "date": "2026-10-04",
+        "amount": 500.0,
+        "category": "Monthly conribution",
+        "description": "Ochieng's Trust Fund monthly contribution",
+        "type": "Expense"
     }
 ]
